@@ -85,10 +85,17 @@ fun XMLSlideShow.imageSlide(image: BufferedImage, singleSlide: Boolean) {
 
     if(singleSlide) { // single slide
         log.debug("single slide")
-        chordPic.anchor = Rectangle(
-            (SLIDE_W - image.width * SLIDE_H / image.height) / 2, 0,
-            image.width * SLIDE_H / image.height, SLIDE_H
-        )
+		val t_w = image.width * SLIDE_H / image.height
+		chordPic.anchor = if(t_w > SLIDE_W) {
+			log.debug("small image")
+			val t_h = SLIDE_W * image.height / image.width
+			Rectangle(0, (SLIDE_H - t_h) / 2, SLIDE_W, t_h)
+		} else {
+			Rectangle(
+				(SLIDE_W - t_w) / 2, 0,
+				t_w, SLIDE_H
+			)
+		}
     } else { // multi slide
         log.debug("multiple slides")
         chordPic.anchor = Rectangle((SLIDE_W - image.width) / 2, 0, image.width, image.height)

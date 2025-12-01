@@ -37,8 +37,7 @@ class FastController:Initializable {
 		slide1.background.fillColor = Color.BLACK
 
 		textarea.text.split("\n").forEach {
-			val data = Data.fromString(it.trim())
-			when(data) {
+			when(val data = Data.fromString(it.trim())) {
 				is Song -> {
 					ppt.imageSlide(data.id)
 					ppt.verseSlide(data.id, data.verses)
